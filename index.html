@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithmic Text-to-Video Pixel Averager (300p)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1>Pixel-Average Text-to-Video Engine</h1>
+            <p id="mode-indicator">Running mode: detecting protocol...</p>
+        </header>
+
+        <div class="main-grid">
+            <section class="panel">
+                <h2>1. Add Videos to Dataset</h2>
+                <div class="form-group">
+                    <label for="video-file-input">Select MP4 / WebM File(s):</label>
+                    <input type="file" id="video-file-input" accept="video/mp4,video/webm" multiple>
+                </div>
+                <div class="form-group">
+                    <label for="video-caption-input">Dataset Caption / Prompt Tag:</label>
+                    <input type="text" id="video-caption-input" placeholder="e.g., traffic, ocean waves, sunset">
+                </div>
+                <button id="process-upload-btn" class="primary-btn">Extract & Add to Dataset</button>
+                <div id="upload-status" class="status-msg"></div>
+
+                <h3 style="margin-top: 20px;">Current Dataset Repository</h3>
+                <div id="dataset-list"></div>
+            </section>
+
+            <section class="panel">
+                <h2>2. Prompt & Synthesize</h2>
+                <div class="form-group">
+                    <label for="prompt-input">Enter Generation Prompt:</label>
+                    <input type="text" id="prompt-input" placeholder="e.g., traffic">
+                </div>
+                <div class="form-group">
+                    <label for="seed-slider">Random Blend Jitter / Seed Variance:</label>
+                    <input type="range" id="seed-slider" min="1" max="100" value="42">
+                    <span id="seed-val">42</span>
+                </div>
+                <button id="generate-btn" class="accent-btn">Generate Averaged Video</button>
+                <div id="gen-status" class="status-msg"></div>
+
+                <div class="output-preview">
+                    <h3>Synthesized Output (300p Landscape)</h3>
+                    <canvas id="output-canvas" width="533" height="300"></canvas>
+                    <div class="player-controls">
+                        <button id="play-output-btn" disabled>Play Video</button>
+                        <button id="download-output-btn" disabled>Export Frames</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <video id="hidden-video" muted playsinline style="display:none;"></video>
+    <canvas id="hidden-canvas" width="533" height="300" style="display:none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>

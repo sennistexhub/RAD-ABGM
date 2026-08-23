@@ -1,0 +1,12 @@
+{
+  "name": "pixel-average-video-generator",
+  "version": "1.3.0",
+  "description": "Algorithmic text-to-video dataset and pixel-averaging generator with file:// support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
